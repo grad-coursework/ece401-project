@@ -81,7 +81,7 @@ if args.vc_entries:
         size=str(16 * args.vc_entries) + "B",
         assoc=args.vc_entries,
         clusivity="mostly_excl",
-        victim_only=True
+        victim_only=True,
         tag_latency=1,
         data_latency=1,
         response_latency=1,
