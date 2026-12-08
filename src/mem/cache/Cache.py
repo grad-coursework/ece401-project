@@ -175,6 +175,10 @@ class Cache(BaseCache):
     cxx_header = "mem/cache/cache.hh"
     cxx_class = "gem5::Cache"
 
+    # Add victim-only mode.
+    victim_only = Param.Bool(
+        False, "Enable victim-only block insertion"
+    )
 
 class NoncoherentCache(BaseCache):
     type = "NoncoherentCache"

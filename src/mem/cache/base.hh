@@ -675,6 +675,7 @@ class BaseCache : public ClockedObject
      * clean evict), but rather need to send the actual data.
      */
     const bool writebackClean;
+    const bool victimOnly; // Indicate whether victim-only mode is enabled.
 
     /**
      * Writebacks from the tempBlock, resulting on the response path
@@ -1152,7 +1153,7 @@ class BaseCache : public ClockedObject
     void regProbePoints() override;
 
   public:
-    BaseCache(const BaseCacheParams &p, unsigned blk_size);
+    BaseCache(const BaseCacheParams &p, unsigned blk_size, bool victim_only = false); // Accept victim-only parameter.
     ~BaseCache();
 
     void init() override;

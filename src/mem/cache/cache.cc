@@ -60,6 +60,7 @@
 #include "mem/cache/compressors/base.hh"
 #include "mem/cache/mshr.hh"
 #include "mem/cache/tags/base.hh"
+#include "mem/cache/tags/base_set_assoc.hh" // Include for victim cache tag validation.
 #include "mem/cache/write_queue_entry.hh"
 #include "mem/request.hh"
 #include "params/Cache.hh"
@@ -68,11 +69,24 @@ namespace gem5
 {
 
 Cache::Cache(const CacheParams &p)
-    : BaseCache(p, p.system->cacheLineSize()),
+    : BaseCache(p, p.system->cacheLineSize(), p.victim_only), // Pass victim-only parameter.
       doFastWrites(true)
 {
     assert(p.tags);
     assert(p.replacement_policy);
+
+    // Validate victim cache configuration
+    fatal_if(p.victim_only &&
+            (clusivity != enums::mostly_excl
+                            || isReadOnly
+                            || compressor
+                            || partitionManager
+                            || prefetcher
+                            || writeAllocator
+                            || !dynamic_cast<BaseSetAssoc *>(tags)
+                            || p.size != static_cast<Addr>(p.assoc) * blkSize),
+                            "Invalid victim cache configuration."
+    );
 }
 
 void
